@@ -133,6 +133,14 @@ const osMutexAttr_t state_mutex_attributes = {
   .name = "state_mutex"
 };
 /* USER CODE BEGIN PV */
+osThreadId_t SoC_CalculationHandle;
+const osThreadAttr_t SoC_Calculation_attributes = {
+  .name = "SoC_Calculation",
+  .priority = (osPriority_t) osPriorityLow,
+  .stack_size = 256 * 4
+};
+
+
 int16_t value;
 extern INA_Registers_Typdef ina;
 uint32_t CanTxTime;
@@ -164,6 +172,7 @@ static void MX_I2C3_Init(void);
 static void MX_IWDG_Init(void);
 void StartDefaultTask(void *argument);
 void CompanionReadTask(void *argument);
+void SoC_CalculationTask(void *argument);
 void CanComm(void *argument);
 void Watchdog_task(void *argument);
 void errManagerTask(void *argument);
@@ -372,6 +381,11 @@ int main(void)
   UDSTaskHHandle = osThreadNew(UDSTask, NULL, &UDSTaskH_attributes);
 
   /* USER CODE BEGIN RTOS_THREADS */
+
+
+   SoC_CalculationHandle = osThreadNew(SoC_CalculationTask, NULL, &SoC_Calculation_attributes);
+
+
   /* add threads, ... */
   /* USER CODE END RTOS_THREADS */
 
@@ -960,7 +974,7 @@ void rt_OneStep(void)
     /* Set model inputs here */
 
     /* Step the model */
-    SOC_CanProcess();
+    	SOC_CanProcess();
 
     /* Get model outputs here */
 
@@ -1035,10 +1049,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
 	if(hal_tim_cant>=250)
 	{
-		if(systemState.CurrentState!=state_POWERON_SELFTEST)
-		{
-			rt_OneStep();
-		}
+		
 		SOC_Calc_Task();
 		ChgCycleCount();
 		hal_tim_cant=0;

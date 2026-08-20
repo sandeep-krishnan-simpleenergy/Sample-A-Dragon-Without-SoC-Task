@@ -396,6 +396,28 @@ void i2cBusCommFunction(void)
 	}
 }
 
+void SoC_CalculationTask(void *argument)
+{
+    uint32_t tick = 0;
+
+    // Initialize the timer with this task's handle
+
+    tick = osKernelGetTickCount();
+    for (;;)
+    {
+
+        // Wait for 250ms timer event
+        if (systemState.CurrentState != state_POWERON_SELFTEST)
+            {
+                rt_OneStep();        // SoC algorithm processing
+                ChgCycleCount();     // Cycle counting
+            }
+
+			tick += 250U;          /*250 ms period*/
+   			 osDelayUntil(tick);
+    }
+}
+
 /****************************************UDS SIMPLE Starts************************************************/
 /* USER CODE END Header_UDS */
 void UDSTask(void *argument)
