@@ -1,0 +1,4 @@
+#!gbuild
+[Subproject]
+multi_cyc_fifo.c
+multi_cyc_fifo.h

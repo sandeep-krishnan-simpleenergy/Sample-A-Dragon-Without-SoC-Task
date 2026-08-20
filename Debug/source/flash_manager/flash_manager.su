@@ -1,0 +1,8 @@
+../source/flash_manager/flash_manager.c:15:6:sysFlashManager	48	static
+../source/flash_manager/flash_manager.c:81:17:crc_calc_word	24	static
+../source/flash_manager/flash_manager.c:96:10:calculate_crc_flash	40	static
+../source/flash_manager/flash_manager.c:117:10:calc_sw_crc	32	static
+../source/flash_manager/flash_manager.c:140:9:Verify_Data_Flash	16	static
+../source/flash_manager/flash_manager.c:155:6:Update_Data_FLash_CRC	8	static
+../source/flash_manager/flash_manager.c:166:6:SaveData	8	static
+../source/flash_manager/flash_manager.c:174:9:GetSavedData	8	static

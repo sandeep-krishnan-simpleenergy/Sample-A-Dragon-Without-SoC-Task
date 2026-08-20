@@ -1,0 +1,8 @@
+../source/Application/SOC_Algo/canSOC.c:21:6:SOC_UpdateCanInputParams	1
+../source/Application/SOC_Algo/canSOC.c:40:6:SOC_UpdatecanOutputParams	1
+../source/Application/SOC_Algo/canSOC.c:59:6:SOC_CanProcess	1
+../source/Application/SOC_Algo/canSOC.c:73:7:SOC_AlgoInterfaceGetCurrentReading	1
+../source/Application/SOC_Algo/canSOC.c:85:7:SOC_AlgoInterfaceGetVoltageReading	1
+../source/Application/SOC_Algo/canSOC.c:97:7:SOC_AlgoInterfaceGetChargerStatus	3
+../source/Application/SOC_Algo/canSOC.c:120:9:SOC_AlgoInterfaceGetSoftwareStatus	1
+../source/Application/SOC_Algo/canSOC.c:132:7:SOC_AlgoInterfaceGetCellTemp	1

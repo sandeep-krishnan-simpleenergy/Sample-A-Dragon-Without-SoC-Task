@@ -1,0 +1,7 @@
+../source/flash_manager/flash_driver.c:15:6:HAL_FLASH_EndOfOperationCallback	1
+../source/flash_manager/flash_driver.c:19:6:HAL_FLASH_OperationErrorCallback	1
+../source/flash_manager/flash_driver.c:27:10:flashgetpage	1
+../source/flash_manager/flash_driver.c:47:6:flashwrite	4
+../source/flash_manager/flash_driver.c:109:6:flashreadpage	2
+../source/flash_manager/flash_driver.c:138:6:flashwritepage	3
+../source/flash_manager/flash_driver.c:157:6:flashread	2

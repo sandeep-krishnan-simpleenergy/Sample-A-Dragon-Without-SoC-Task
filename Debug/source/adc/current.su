@@ -1,0 +1,9 @@
+../source/adc/current.c:89:5:write_ina273	24	static
+../source/adc/current.c:104:5:read_ina273	16	static
+../source/adc/current.c:116:6:INA237_init	64	static
+../source/adc/current.c:206:6:INA237_Current	24	static
+../source/adc/current.c:288:6:INA237_Voltage	24	static
+../source/adc/current.c:304:6:INA237_Power	16	static
+../source/adc/current.c:309:6:INA237_Temp	24	static
+../source/adc/current.c:321:6:INA237_Shunt	24	static
+../source/adc/current.c:340:6:funcmap	4	static

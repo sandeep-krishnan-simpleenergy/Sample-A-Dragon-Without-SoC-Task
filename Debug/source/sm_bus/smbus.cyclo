@@ -1,0 +1,6 @@
+../source/sm_bus/smbus.c:34:6:HAL_SMBUS_MasterRxCpltCallback	2
+../source/sm_bus/smbus.c:54:6:HAL_SMBUS_MasterTxCpltCallback	2
+../source/sm_bus/smbus.c:69:6:HAL_SMBUS_ErrorCallback	3
+../source/sm_bus/smbus.c:112:6:MyMacReadStatus	4
+../source/sm_bus/smbus.c:166:6:MySbsReadStatus	2
+../source/sm_bus/smbus.c:198:6:MyMacWriteStatus	5

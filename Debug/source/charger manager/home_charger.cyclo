@@ -1,0 +1,8 @@
+../source/charger manager/home_charger.c:27:6:Charger_Derate_task	12
+../source/charger manager/home_charger.c:66:6:ChargerPluggedDetected	2
+../source/charger manager/home_charger.c:80:6:Charger_cutoff_check	11
+../source/charger manager/home_charger.c:134:6:stop_charging	1
+../source/charger manager/home_charger.c:147:6:start_charging	2
+../source/charger manager/home_charger.c:159:6:charger_application	4
+../source/charger manager/home_charger.c:181:6:ChargerStatusMsgTimoutDetection	3
+../source/charger manager/home_charger.c:200:6:ChargerResponseMsgTimeoutDetection	2

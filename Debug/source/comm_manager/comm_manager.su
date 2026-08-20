@@ -1,0 +1,7 @@
+../source/comm_manager/comm_manager.c:62:6:CompanionReadTask	24	static
+../source/comm_manager/comm_manager.c:138:6:CanComm	32	static
+../source/comm_manager/comm_manager.c:224:6:smBusCommFunction	8	static
+../source/comm_manager/comm_manager.c:284:6:checkLoadOffFault	4	static
+../source/comm_manager/comm_manager.c:326:6:checkChargerOffFault	4	static
+../source/comm_manager/comm_manager.c:369:6:i2cBusCommFunction	8	static
+../source/comm_manager/comm_manager.c:405:6:UDSTask	24	static

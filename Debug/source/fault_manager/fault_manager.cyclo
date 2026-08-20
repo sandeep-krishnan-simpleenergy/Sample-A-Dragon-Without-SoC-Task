@@ -1,0 +1,4 @@
+../source/fault_manager/fault_manager.c:37:6:CanErrorHandler	1
+../source/fault_manager/fault_manager.c:42:6:CanErrorRecovery	1
+../source/fault_manager/fault_manager.c:48:6:TimeoutTimer	1
+../source/fault_manager/fault_manager.c:67:6:errManagerTask	9

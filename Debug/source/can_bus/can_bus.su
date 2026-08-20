@@ -1,0 +1,11 @@
+../source/can_bus/can_bus.c:165:6:can_mcu_init	32	static
+../source/can_bus/can_bus.c:200:6:HAL_FDCAN_TxBufferCompleteCallback	24	static
+../source/can_bus/can_bus.c:217:6:HAL_FDCAN_ErrorCallback	16	static
+../source/can_bus/can_bus.c:242:6:HAL_FDCAN_ErrorStatusCallback	24	static
+../source/can_bus/can_bus.c:271:6:can_update_buffer	16	static
+../source/can_bus/can_bus.c:444:6:BMS_Charger_HandshakeRequest	16	static
+../source/can_bus/can_bus.c:462:6:BMS_Charger_Demand_Message	8	static
+../source/can_bus/can_bus.c:488:6:HAL_FDCAN_RxFifo1Callback	16	static
+../source/can_bus/can_bus.c:504:6:HAL_FDCAN_RxFifo0Callback	16	static
+../source/can_bus/can_bus.c:615:6:SendMsgMainFun	64	static
+../source/can_bus/can_bus.c:639:6:update_afe_temperature	16	static

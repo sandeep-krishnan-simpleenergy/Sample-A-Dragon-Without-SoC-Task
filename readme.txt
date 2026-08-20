@@ -1,0 +1,2 @@
+BIN_file_version,50XBMSF.TST1.019
+COMBINED_file_version,50XBMSF.COM.TST1.019

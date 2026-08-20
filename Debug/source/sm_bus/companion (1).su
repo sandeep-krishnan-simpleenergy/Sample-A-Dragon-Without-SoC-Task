@@ -1,0 +1,5 @@
+../source/sm_bus/companion.c:95:6:union_mac_data	4	static
+../source/sm_bus/companion.c:107:6:GetMacValues	8	static
+../source/sm_bus/companion.c:121:6:GetSbsValues	8	static
+../source/sm_bus/companion.c:179:6:processCellVoltages	40	static
+../source/sm_bus/companion.c:247:6:processBatVoltages	24	static

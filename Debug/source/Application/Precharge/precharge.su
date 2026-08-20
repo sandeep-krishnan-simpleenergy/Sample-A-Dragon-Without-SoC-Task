@@ -1,0 +1,12 @@
+../source/Application/Precharge/precharge.c:28:6:prechargeResetData	4	static
+../source/Application/Precharge/precharge.c:48:6:prechargeInit	8	static
+../source/Application/Precharge/precharge.c:53:6:precharge1msProcess	8	static
+../source/Application/Precharge/precharge.c:163:13:prechargeOnProgressTask	24	static
+../source/Application/Precharge/precharge.c:267:19:prechargeSetPrechargeRequest_e	16	static
+../source/Application/Precharge/precharge.c:283:19:prechargeGetRequestStatus_e	4	static
+../source/Application/Precharge/precharge.c:288:9:prechargerGetErrorCode_u8	4	static
+../source/Application/Precharge/precharge.c:292:19:prechargeGetCompletionStatus_e	4	static
+../source/Application/Precharge/precharge.c:297:6:timer1ms_Init	4	static
+../source/Application/Precharge/precharge.c:302:6:timer1ms_StartIT	4	static
+../source/Application/Precharge/precharge.c:307:6:timer1ms_StopIT	4	static
+../source/Application/Precharge/precharge.c:312:6:timer1ms_DeInit	4	static

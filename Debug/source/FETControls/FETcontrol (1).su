@@ -1,0 +1,15 @@
+../source/FETControls/FETcontrol.c:31:7:Filter_PPowerVoltage_MA	32	static
+../source/FETControls/FETcontrol.c:175:12:float_cmp	24	static
+../source/FETControls/FETcontrol.c:185:7:Filter_LoadVoltage_MedianWindow	48	static
+../source/FETControls/FETcontrol.c:259:7:Filter_PackVoltage_MA	32	static
+../source/FETControls/FETcontrol.c:305:7:read_junction_voltage	16	static
+../source/FETControls/FETcontrol.c:315:8:read_pack_voltage	8	static
+../source/FETControls/FETcontrol.c:325:8:read_VbatNFuse_voltage	16	static
+../source/FETControls/FETcontrol.c:336:8:read_VbatPPower_voltage	8	static
+../source/FETControls/FETcontrol.c:346:8:read_VbatPControl_voltage	16	static
+../source/FETControls/FETcontrol.c:360:7:readLoadVoltage	24	static
+../source/FETControls/FETcontrol.c:379:9:dsg_fet_status	24	static
+../source/FETControls/FETcontrol.c:399:9:chg_fet_status	16	static
+../source/FETControls/FETcontrol.c:420:6:DischargeFETONOFF	16	static
+../source/FETControls/FETcontrol.c:441:6:ChargeFETONOFF	16	static
+../source/FETControls/FETcontrol.c:460:6:ReadHW_version	16	static

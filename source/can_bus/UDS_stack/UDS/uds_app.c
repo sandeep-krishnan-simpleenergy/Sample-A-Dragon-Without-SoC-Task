@@ -1,0 +1,156 @@
+#include "uds_app.h"
+#include "TP.h"
+//#include "r_typedefs.h"
+//#include "Boot.h"
+//#include "fls_app.h"
+//#include "uds_alg_hal.h"
+
+/*Simple Energy UDS starts*/
+extern uint32_t txID_UDS_reply;
+extern uint8_t tx_dataBuff_UDS_reply[8];
+/*Simple Energy UDS ends*/
+
+/*********************************************************/
+
+/*UDS init*/
+void UDS_Init(void)
+{
+#ifdef EN_DELAY_TIME
+    gs_stJumpAPPDelayTimeInfo.jumpToAPPDelayTime = UdsAppTimeToCount(DELAY_MAX_TIME_MS);
+#endif
+
+    /*UDS alg hal init*/
+   // UDS_ALG_HAL_Init();
+}
+
+/*uds main function. ISO14229*/
+void UDS_MainFun(void)
+{
+    uint8 UDSSerIndex = 0u;
+    uint8 UDSSerNum = 0u;
+    tUdsAppMsgInfo stUdsAppMsg = {0u, 0u, {0u}, NULL_PTR};
+    uint8 isFindService = FALSE;
+    uint8 SupSerItem = 0u;
+    tUDSService *pstUDSService = NULL_PTR;
+
+
+#ifdef EN_ALG_SW
+    UDS_ALG_HAL_AddSWTimerTickCnt();
+#endif
+
+    if(TRUE == IsS3ServerTimeout())
+    {
+        /*If s3 server timeout, back default session mode.*/
+        SetCurrentSession(DEFALUT_SESSION);
+       // SetCurrentSession(PROGRAM_SESSION);
+
+        /*set security level. If S3server timeout, clear current security.*/
+        SetSecurityLevel(NONE_SECURITY);
+
+        //Flash_InitDowloadInfo();
+    }
+
+    /*read data from can tp*/
+    if(TRUE == TP_ReadAFrameDataFromTP(&stUdsAppMsg.xUdsId,
+                                        &stUdsAppMsg.xDataLen,
+                                        stUdsAppMsg.aDataBuf))
+    {
+        SetIsRxUdsMsg(TRUE);
+
+        if(TRUE != IsCurDefaultSession())
+        {
+            /*restart s3server time*/
+            RestartS3Server();
+        }
+
+        /*save request id type.*/
+        SaveRequestIdType(stUdsAppMsg.xUdsId);
+
+       // printf("service_initiated\r\n");
+    }
+    else
+    {
+        return;
+    }
+
+    /*get UDS service Information, start PTR and service item*/
+    pstUDSService = GetUDSServiceInfo(&SupSerItem);
+
+    /*get UDS service ID*/
+    UDSSerNum = stUdsAppMsg.aDataBuf[0u];
+
+    printf("triggered_service:%02X\r\n",UDSSerNum);
+
+    while((UDSSerIndex < SupSerItem) && (NULL_PTR != pstUDSService))
+    {
+
+        if(UDSSerNum == pstUDSService[UDSSerIndex].SerNum)
+        {
+            isFindService = TRUE;
+
+            if(TRUE != IsCurRxIdCanRequest(pstUDSService[UDSSerIndex].SupReqMode))
+            {
+            	printf("negative_error_Code_1\r\n");
+                /*received ID cann't request this service.*/
+                SetNegativeErroCode(stUdsAppMsg.aDataBuf[0u], SNS, &stUdsAppMsg);
+
+                break;
+            }
+
+            if(TRUE != IsCurSeesionCanRequest(pstUDSService[UDSSerIndex].SessionMode))
+            {
+            	printf("negative_error_Code_2\r\n");
+                /*currnet session mode cann't request ths service.*/
+                SetNegativeErroCode(stUdsAppMsg.aDataBuf[0u], SNS, &stUdsAppMsg);
+
+                break;
+            }
+
+            if(TRUE != IsCurSecurityLevelRequet(pstUDSService[UDSSerIndex].ReqLevel))
+            {
+            	printf("negative_error_Code_3\r\n");
+                /*current security level cann't request this service.*/
+                SetNegativeErroCode(stUdsAppMsg.aDataBuf[0u], SNS, &stUdsAppMsg);
+
+                break;
+            }
+
+            stUdsAppMsg.pfUDSTxMsgServiceCallBack = NULL_PTR;
+
+            /*find service, and do it.*/
+            if(NULL_PTR != pstUDSService[UDSSerIndex].pfSerNameFun)
+            {
+            	//printf("triggered_service\r\n");
+                pstUDSService[UDSSerIndex].pfSerNameFun((tUDSService *)&pstUDSService[UDSSerIndex], &stUdsAppMsg);
+            }
+            else
+            {
+            	printf("service_Failed\r\n");
+                /*current security level cann't request this service.*/
+                SetNegativeErroCode(stUdsAppMsg.aDataBuf[0u], SNS, &stUdsAppMsg);
+            }
+
+            break;
+        }
+
+        UDSSerIndex++;
+    }
+
+    if(TRUE != isFindService)
+    {
+        /*response not support service.*/
+        SetNegativeErroCode(stUdsAppMsg.aDataBuf[0u], SNS, &stUdsAppMsg);
+    }
+
+    if(0u != stUdsAppMsg.xDataLen)
+    {
+        stUdsAppMsg.xUdsId = TP_GetConfigTxMsgID();
+
+       (void)TP_WriteAFrameDataInTP(stUdsAppMsg.xUdsId,
+                                     stUdsAppMsg.pfUDSTxMsgServiceCallBack,
+                                     stUdsAppMsg.xDataLen,
+                                     stUdsAppMsg.aDataBuf);
+    }
+}
+
+

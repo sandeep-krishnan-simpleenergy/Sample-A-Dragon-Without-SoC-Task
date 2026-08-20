@@ -1,0 +1,6 @@
+../source/INTERFACE/SOC/algoInterface_SOC.c:37:6:SOC_AlgoInterfaceInit	8	static
+../source/INTERFACE/SOC/algoInterface_SOC.c:59:6:SOC_AlgoInterfacePeriodic	8	static
+../source/INTERFACE/SOC/algoInterface_SOC.c:73:6:SOC_AlgoUpdateInputParams	4	static
+../source/INTERFACE/SOC/algoInterface_SOC.c:85:6:SOC_AlgoUpdateOutputParams	4	static
+../source/INTERFACE/SOC/algoInterface_SOC.c:98:6:SOC_AlgoInterfaceSetInputParams	16	static
+../source/INTERFACE/SOC/algoInterface_SOC.c:112:6:SOC_AlgoInterfaceGetOutputParams	16	static

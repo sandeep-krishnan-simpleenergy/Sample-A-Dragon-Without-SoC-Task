@@ -1,0 +1,9 @@
+../source/adc/current.c:89:5:write_ina273	1
+../source/adc/current.c:104:5:read_ina273	1
+../source/adc/current.c:116:6:INA237_init	1
+../source/adc/current.c:206:6:INA237_Current	23
+../source/adc/current.c:288:6:INA237_Voltage	2
+../source/adc/current.c:304:6:INA237_Power	1
+../source/adc/current.c:309:6:INA237_Temp	2
+../source/adc/current.c:321:6:INA237_Shunt	2
+../source/adc/current.c:340:6:funcmap	1

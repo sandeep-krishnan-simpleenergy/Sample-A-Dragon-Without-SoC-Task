@@ -1,0 +1,255 @@
+/**
+ * @file masterConfig.h
+ * @author Gowtham K
+ * @brief 
+ * @version 0.1
+ * @date 2026-05-22
+ * 
+ * @copyright Copyright (c) 2026
+ * 
+ */
+
+
+
+#ifndef MASTERCONFIG_H_
+#define MASTERCONFIG_H_
+
+ /* -------------------------------------------------------------------------- */
+/*                          Battery Pack Variant Selection                         */
+/* -------------------------------------------------------------------------- */
+/**
+ * @brief Set exactly one variant macro to 1U; all others must remain 0U.
+ * 
+ */
+
+ #define MASTER_CONFIGURATION_SAMPLE_A_5KWH      (1U)   /**< 5kWh Battery Pack Variant */
+ #define MASTER_CONFIGURATION_SAMPLE_A_4_5KWH    (0U)   /**< 4.5kWh Battery Pack Variant - Reserved for future use*/
+ #define MASTER_CONFIGURATION_SAMPLE_A_3KWH      (0U)   /**< 3kWh Battery Pack Variant - Reserved for future use*/
+ #define MASTER_CONFIGURATION_SAMPLE_A_1_5KWH    (0U)   /**< 1.5kWh Battery Pack Variant  */
+
+ /* -------------------------------------------------------------------------- */
+/*                          Master Configuration Validation                         */
+/* -------------------------------------------------------------------------- */
+
+ #define MASTER_CONFIGURATION_MAX (\
+         MASTER_CONFIGURATION_SAMPLE_A_5KWH +\
+         MASTER_CONFIGURATION_SAMPLE_A_4_5KWH + \
+         MASTER_CONFIGURATION_SAMPLE_A_3KWH + \
+         MASTER_CONFIGURATION_SAMPLE_A_1_5KWH)
+
+#if(MASTER_CONFIGURATION_MAX>1)
+    #error "MASTER CONFIGURATION ERROR : More than one Battery Pack variant selected!"
+#elif (MASTER_CONFIGURATION_MAX ==0)
+    #error "MASTER CONFIGURATION ERROR : No Battery Pack Varient Selected!"
+#endif
+
+
+/* -------------------------------------------------------------------------- */
+/*                           Vehicle Variant specific configuration           */
+/* -------------------------------------------------------------------------- */
+
+#if MASTER_CONFIGURATION_SAMPLE_A_5KWH               /* SAMPLE B 5kWh Battey Pack Varient*/
+
+/* Battery capacity in Ampere-hours (Ah) */
+#define MASTER_CONFIGURATION_SOC_NS_CELLS                   (20.0f)
+/* Over current limit for USOC and ASOC in per unit of battery capacity (C rate) */
+#define MASTER_CONFIGURATION_SOC_OVER_CURRENT_LIMIT_USOC    (1.0f)
+#define MASTER_CONFIGURATION_SOC_OVER_CURRENT_LIMIT_ASOC    (0.8f)
+
+/* Over current thresholds for different levels in Amperes (A) */
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L1_ALERT    (-125.0f)
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L1          (-125.0f)
+ 
+
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L2_ALERT    (-160.0f)
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L2          (-160.0f)  
+
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L3_ALERT    (-240.0f)
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L3          (-240.0f)
+
+#define MASTER_CONFIGURATION_OVERCURRENT_CHG_ALERT    (32U)
+#define MASTER_CONFIGURATION_OVERCURRENT_CHG          (33U)
+
+#define MASTER_CONFIGURATION_VERSION_NUM_0                  {"50XBMSF."}
+#define MASTER_CONFIGURATION_VERSION_NUM_1                  {"0101.020"}
+#define MASTER_CONFIGURATION_VERSION                        "50XBMSF.0101.020"
+
+#define MASTER_CONFIGURATION_CAN_FILTER_ID1             (0x750U)
+#define MASTER_CONFIGURATION_CAN_FILTER_ID2             (0x757U)
+
+#define MASTER_CONFIGURATION_POSTCOUNTERMAX             (20U)
+
+#define MASTER_CONFIGURATION_TRANSITION_STEP            (1U)
+
+#define MASTER_CONFIGURATION_STANDBY_FLAG            (1U)
+
+#define MASTER_CONFIGURATION_STANDBY_TO_IDEAL_TRANSITION   (1U)
+
+#define LOADDETECTVOLT              (sumofcellvolt*0.45)
+
+#define MASTER_CONFIGURATION_CANID_BMS_STATUS 0xC1AFFF1
+#define MASTER_CONFIGURATION_CANID_BMS_SOX 0x18FF5AF1
+#define MASTER_CONFIGURATION_CANID_BMS_TEL1 0xC1CFFF1
+#define MASTER_CONFIGURATION_CANID_BMS_TEL2 0xC1EFFF1
+#define MASTER_CONFIGURATION_CANID_BMS_TEL3 0xC39FFF1
+#define MASTER_CONFIGURATION_CANID_BMS_BATTTEMP 0x1078E6F1
+#define MASTER_CONFIGURATION_CANID_BMS_FETTEMP   0x106FFFF1
+#define MASTER_CONFIGURATION_CANID_BMS_CELLV1 0x1070E6F1
+#define MASTER_CONFIGURATION_CANID_BMS_CELLV2 0x1071E6F1
+#define MASTER_CONFIGURATION_CANID_BMS_CELLV3 0x1072E6F1
+#define MASTER_CONFIGURATION_CANID_BMS_CELLV4 0x1073E6F1
+#define MASTER_CONFIGURATION_CANID_BMS_SWIN1 0x1492FFF1
+#define MASTER_CONFIGURATION_CANID_BMS_SWIN 0x1491FFF1
+#define MASTER_CONFIGURATION_CANID_BMS_HWVN 0x1486FFF1
+
+#define MASTER_CONFIGURATION_DIPOT_WIPER_VALUE        (0X46)
+
+#define MASTER_CONFIGURATION_INACTIVE_BATTERY_CANID    (0xC1BFFF2U)
+
+
+
+#elif MASTER_CONFIGURATION_SAMPLE_A_1_5KWH                /* SAMPLE B 1.5kWh Battey Pack Varient*/
+
+/* Battery capacity in Ampere-hours (Ah) */
+#define MASTER_CONFIGURATION_SOC_NS_CELLS                   (6.0f)
+/* Over current limit for USOC and ASOC in per unit of battery capacity (C rate) */
+#define MASTER_CONFIGURATION_SOC_OVER_CURRENT_LIMIT_USOC    (0.3f)
+#define MASTER_CONFIGURATION_SOC_OVER_CURRENT_LIMIT_ASOC    (0.24f)
+
+/* Over current thresholds for different levels in Amperes (A) */
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L1_ALERT    (-50.0f)
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L1          (-50.0f)
+ 
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L2_ALERT    (-57.0f)
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L2          (-57.0f)  
+
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L3_ALERT    (-65.0f)
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L3          (-65.0f)
+
+#define MASTER_CONFIGURATION_OVERCURRENT_CHG_ALERT    (14U)
+#define MASTER_CONFIGURATION_OVERCURRENT_CHG          (15U)
+
+#define MASTER_CONFIGURATION_CAN_FILTER_ID1             (0x752U)
+#define MASTER_CONFIGURATION_CAN_FILTER_ID2             (0x759U)
+
+#define MASTER_CONFIGURATION_POSTCOUNTERMAX             (50U)
+
+#define MASTER_CONFIGURATION_TRANSITION_STEP            (0U)
+
+#define MASTER_CONFIGURATION_STANDBY_FLAG            (0U)
+
+#define MASTER_CONFIGURATION_STANDBY_TO_IDEAL_TRANSITION   (0U)
+
+#define LOADDETECTVOLT                  (sumofcellvolt*0.55)
+
+#define MASTER_CONFIGURATION_VERSION_NUM_0                  {"15XBMSP."}
+#define MASTER_CONFIGURATION_VERSION_NUM_1                  {"0001.014"}
+#define MASTER_CONFIGURATION_VERSION                        "15XBMSP.0001.014"
+
+#define MASTER_CONFIGURATION_DIPOT_WIPER_VALUE        (0X23)                    //Digipot value for 150A of HWSC current detetction
+
+#define MASTER_CONFIGURATION_INACTIVE_BATTERY_CANID    (0xC1AFFF1U)
+
+#define MASTER_CONFIGURATION_CANID_BMS_STATUS 0xC1BFFF2
+#define MASTER_CONFIGURATION_CANID_BMS_SOX 0x18FF5AF2
+#define MASTER_CONFIGURATION_CANID_BMS_TEL1 0xC1DFFF2
+#define MASTER_CONFIGURATION_CANID_BMS_TEL2 0xC1FFFF2
+#define MASTER_CONFIGURATION_CANID_BMS_TEL3 0xC3AFFF2
+#define MASTER_CONFIGURATION_CANID_BMS_BATTTEMP 0x1079E6F2
+#define MASTER_CONFIGURATION_CANID_BMS_FETTEMP   0x106EFFF2
+#define MASTER_CONFIGURATION_CANID_BMS_CELLV1 0x1074E6F2
+#define MASTER_CONFIGURATION_CANID_BMS_CELLV2 0x1075E6F2
+#define MASTER_CONFIGURATION_CANID_BMS_CELLV3 0x1076E6F2
+#define MASTER_CONFIGURATION_CANID_BMS_CELLV4 0x1077E6F2
+#define MASTER_CONFIGURATION_CANID_BMS_SWIN 0x1491FFF2
+#define MASTER_CONFIGURATION_CANID_BMS_SWIN1 0x1492FFF2
+#define MASTER_CONFIGURATION_CANID_BMS_HWVN 0x1487FFF2
+
+
+
+#elif MASTER_CONFIGURATION_SAMPLE_A_4_5KWH           /* SAMPLE B 4.5kWh Battey Pack Varient*/
+
+/* Battery capacity in Ampere-hours (Ah) */
+#define MASTER_CONFIGURATION_SOC_NS_CELLS                   (18.0f)
+/* Over current limit for USOC and ASOC in per unit of battery capacity (C rate) */
+#define MASTER_CONFIGURATION_SOC_OVER_CURRENT_LIMIT_USOC    (0.9f)
+#define MASTER_CONFIGURATION_SOC_OVER_CURRENT_LIMIT_ASOC    (0.72f)
+
+/* Over current thresholds for different levels in Amperes (A) */
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L1_ALERT    (-125.0f)
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L1          (-125.0f)
+
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L2_ALERT    (-160.0f)
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L2          (-160.0f)  
+
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L3_ALERT    (-240.0f)
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L3          (-240.0f)
+
+#define MASTER_CONFIGURATION_OVERCURRENT_CHG_ALERT    (32U)
+#define MASTER_CONFIGURATION_OVERCURRENT_CHG          (33U)
+
+#define MASTER_CONFIGURATION_VERSION_NUM_0                  {"45XBMSF."}
+#define MASTER_CONFIGURATION_VERSION_NUM_1                  {"OTA1.013"}
+#define MASTER_CONFIGURATION_VERSION                        "45XBMSF.OTA1.013"
+
+
+#define MASTER_CONFIGURATION_CAN_FILTER_ID1             (0x750U)
+#define MASTER_CONFIGURATION_CAN_FILTER_ID2             (0x757U)
+
+#define MASTER_CONFIGURATION_POSTCOUNTERMAX             (20U)
+
+#define MASTER_CONFIGURATION_TRANSITION_STEP            (1U)
+
+#define MASTER_CONFIGURATION_STANDBY_FLAG            (1U)
+
+#define MASTER_CONFIGURATION_STANDBY_TO_IDEAL_TRANSITION   (1U)
+
+#define LOADDETECTVOLT                          (sumofcellvolt*0.45)
+
+#define MASTER_CONFIGURATION_CANID_BMS_STATUS 0xC1AFFF1
+#define MASTER_CONFIGURATION_CANID_BMS_SOX 0x18FF5AF1
+#define MASTER_CONFIGURATION_CANID_BMS_TEL1 0xC1CFFF1
+#define MASTER_CONFIGURATION_CANID_BMS_TEL2 0xC1EFFF1
+#define MASTER_CONFIGURATION_CANID_BMS_TEL3 0xC39FFF1
+#define MASTER_CONFIGURATION_CANID_BMS_BATTTEMP 0x1078E6F1
+#define MASTER_CONFIGURATION_CANID_BMS_FETTEMP   0x106FFFF1
+#define MASTER_CONFIGURATION_CANID_BMS_CELLV1 0x1070E6F1
+#define MASTER_CONFIGURATION_CANID_BMS_CELLV2 0x1071E6F1
+#define MASTER_CONFIGURATION_CANID_BMS_CELLV3 0x1072E6F1
+#define MASTER_CONFIGURATION_CANID_BMS_CELLV4 0x1073E6F1
+#define MASTER_CONFIGURATION_CANID_BMS_SWIN1 0x1492FFF1
+#define MASTER_CONFIGURATION_CANID_BMS_SWIN 0x1491FFF1
+#define MASTER_CONFIGURATION_CANID_BMS_HWVN 0x1486FFF1
+
+#define MASTER_CONFIGURATION_DIPOT_WIPER_VALUE        (0X46)
+
+#define MASTER_CONFIGURATION_INACTIVE_BATTERY_CANID    (0xC1BFFF2U)
+
+
+#elif MASTER_CONFIGURATION_SAMPLE_A_3KWH                /* SAMPLE B 3kWh Battey Pack Varient*/
+
+/* Battery capacity in Ampere-hours (Ah) */
+#define MASTER_CONFIGURATION_SOC_BATT_CAP                   (60.0f)
+/* Over current limit for USOC and ASOC in per unit of battery capacity (C rate) */
+#define MASTER_CONFIGURATION_SOC_OVER_CURRENT_LIMIT_USOC    (0.6f)
+#define MASTER_CONFIGURATION_SOC_OVER_CURRENT_LIMIT_ASOC    (0.48f)
+
+/* Over current thresholds for different levels in Amperes (A) */
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L1_ALERT    (-85.0f)
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L1          (-85.0f)
+
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L2_ALERT    (-120.0f)
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L2          (-120.0f)  
+
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L3_ALERT    (-160.0f)
+#define MASTER_CONFIGURATION_OVERCURRENT_DSG_L3          (-160.0f)
+
+#define MASTER_CONFIGURATION_VERSION_NUM_0                  {"30XBMSF."}
+#define MASTER_CONFIGURATION_VERSION_NUM_1                  {"OTA2.012"}
+#define MASTER_CONFIGURATION_VERSION                        "30XBMSF.OTA2.012"
+
+
+#endif
+
+
+#endif /* MASTERCONFIG_H_ */

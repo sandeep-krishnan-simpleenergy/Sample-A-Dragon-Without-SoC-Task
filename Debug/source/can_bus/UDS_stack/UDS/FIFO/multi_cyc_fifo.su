@@ -1,0 +1,9 @@
+../source/can_bus/UDS_stack/UDS/FIFO/multi_cyc_fifo.c:81:6:dummy_CheckAndChangeReadFIFOStatus	4	static
+../source/can_bus/UDS_stack/UDS/FIFO/multi_cyc_fifo.c:142:6:ApplyFifo	32	static
+../source/can_bus/UDS_stack/UDS/FIFO/multi_cyc_fifo.c:208:6:WriteDataInFifo	40	static
+../source/can_bus/UDS_stack/UDS/FIFO/multi_cyc_fifo.c:276:6:ReadDataFromFifo	40	static
+../source/can_bus/UDS_stack/UDS/FIFO/multi_cyc_fifo.c:346:6:GetCanReadLen	32	static
+../source/can_bus/UDS_stack/UDS/FIFO/multi_cyc_fifo.c:400:6:GetCanWriteLen	32	static
+../source/can_bus/UDS_stack/UDS/FIFO/multi_cyc_fifo.c:453:13:AddInList	32	static
+../source/can_bus/UDS_stack/UDS/FIFO/multi_cyc_fifo.c:512:13:FindFifo	32	static
+../source/can_bus/UDS_stack/UDS/FIFO/multi_cyc_fifo.c:559:6:ClearFIFO	24	static

@@ -1,0 +1,16 @@
+../source/state_machine/state_machine.c:152:6:ResetSPCLatch	1
+../source/state_machine/state_machine.c:167:6:BatteryIsolationBreakdown	1
+../source/state_machine/state_machine.c:171:9:BatteryIsolationBreakdownDetection	5
+../source/state_machine/state_machine.c:183:6:KeyMonitor	9
+../source/state_machine/state_machine.c:255:14:SoCBasedLEDIndication	16
+../source/state_machine/state_machine.c:289:6:FETssatusupdate	1
+../source/state_machine/state_machine.c:295:6:POST_TimerRun	2
+../source/state_machine/state_machine.c:306:6:LedIndication	5
+../source/state_machine/state_machine.c:352:6:Change_State	60
+../source/state_machine/state_machine.c:484:11:CheckPchgSC	2
+../source/state_machine/state_machine.c:496:11:CheckPchgTimeout	2
+../source/state_machine/state_machine.c:519:6:prechargeFetEnable	7
+../source/state_machine/state_machine.c:627:7:PRE_CHG_PACK_VOLTAGE_MEASUREMENT	3
+../source/state_machine/state_machine.c:726:6:PRE_CHG_ADC_RECONFIGURE	1
+../source/state_machine/state_machine.c:742:6:PreChargeFETEnable1	8
+../source/state_machine/state_machine.c:834:6:sysStateMachine	127

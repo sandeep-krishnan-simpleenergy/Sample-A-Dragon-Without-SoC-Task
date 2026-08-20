@@ -1,0 +1,2 @@
+../source/can_bus/UDS_stack/UDS/uds_security.c:4:9:GetRandomSeed	40	static
+../source/can_bus/UDS_stack/UDS/uds_security.c:17:9:DecryptKey	32	static

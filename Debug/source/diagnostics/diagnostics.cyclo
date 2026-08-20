@@ -1,0 +1,10 @@
+../source/diagnostics/diagnostics.c:28:7:AFE_NTC_open_circuit_check	7
+../source/diagnostics/diagnostics.c:63:7:AFE_NTC_short_circuit_check	7
+../source/diagnostics/diagnostics.c:98:7:NTC_open_circuit_check	7
+../source/diagnostics/diagnostics.c:132:7:NTC_Short_circuit_check	7
+../source/diagnostics/diagnostics.c:172:7:DSGFET_open_circuit_check	3
+../source/diagnostics/diagnostics.c:195:7:DSGFET_closed_circuit_check	3
+../source/diagnostics/diagnostics.c:213:7:CHGFET_closed_circuit_check	2
+../source/diagnostics/diagnostics.c:231:7:CHGFET_open_circuit_check	3
+../source/diagnostics/diagnostics.c:254:7:Precharge_Timeout	1
+../source/diagnostics/diagnostics.c:261:7:VsenseDisconnection	4

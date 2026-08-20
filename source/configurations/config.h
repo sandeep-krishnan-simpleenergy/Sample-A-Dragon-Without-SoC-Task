@@ -1,0 +1,123 @@
+/*
+ * config.h
+ *
+ *  Created on: 06-Jun-2022
+ *      Author: electricals
+ */
+
+#ifndef CONFIG_CONFIG_H_
+#define CONFIG_CONFIG_H_
+#include "user_config.h"
+#include "masterConfig.h"
+#define SMBUS_RESET 0
+#define WATCHDOG_EN 1//#change
+#define SMBUS_DELAY 10
+#define CANBUS_DELAY 5
+#define CAN_RECOVERY 0
+#define BAT_CAPACITY_3KWH
+
+#define PACKUNDERVOLT_CHG_RECOVERY 0
+
+#define STATE_MACHINE 0
+#define PRECHG1_DELAY 20      //change_129
+#define PRECHG2_DELAY 4
+
+
+#define PROTECTION_TASK_PERIOD_MS       (100U)
+#define ALERT_DEBOUNCE_MS       (1000U)
+#define FAULT_DEBOUNCE_MS       (2000U)
+#define RECOVERY_DEBOUNCE_MS    (2000U)
+
+#define ALERT_COUNT \
+    (ALERT_DEBOUNCE_MS / PROTECTION_TASK_PERIOD_MS)
+
+#define FAULT_COUNT \
+    (FAULT_DEBOUNCE_MS / PROTECTION_TASK_PERIOD_MS)
+
+#define RECOVERY_COUNT \
+    (RECOVERY_DEBOUNCE_MS / PROTECTION_TASK_PERIOD_MS)
+
+// voltage based fault
+#define PACKOVERVOLT_DCHG_ALERT 58.3f
+#define PACKOVERVOLT_DCHG 58.59f
+#define PACKOVERVOLT_DCHG_RECOVERY 56.0f
+#define PACKUNDERVOLT_DCHG_ALERT 36.0f
+#define PACKUNDERVOLT_DCHG 35.0f
+#define  CELLOVERVOLT_DCHG_ALERT 4.17f
+#define  CELLOVERVOLT_DCHG 4.185f
+#define  CELLOVERVOLT_DCHG_RECOVERY 4.0f
+#define  CELLUNDEROLT_DCHG_ALERT 2.84f
+#define  CELLUNDEROLT_DCHG 2.8f
+#define  CELLUNDERVOLT_RECOV 2.9f          /*the recover threshold changed from 2.82 to 2.9V*/
+
+//temperature base faults
+#define CELLOVERTEMP_DSG_ALERT 55U
+#define CELLOVERTEMP_DSG 60U
+#define CELLOVERTEMP_DSG_RECOV 45U
+#define CELLOVERTEMP_CHG_ALERT  42U
+#define CELLOVERTEMP_CHG 44U
+#define CELLOVERTEMP_CHG_RECOV 42U
+#define CELLUNDERTEMP_DSG_ALERT -7.0f
+#define CELLUNDERTEMP_DSG -10.0f
+#define CELLUNDERTEMP_DSG_RECOV 1U
+#define CELLUNDERTEMP_CHG_ALERT 5U
+#define CELLUNDERTEMP_CHG 2U
+#define CELLUNDERTEMP_CHG_RECOV 10U
+#define FETOVERTEMP_ALERT 100U
+#define FETOVERTEMP 105U
+#define FETOVERTEMP_RECOV 80U
+
+
+#define OVERCURRENT_DURATION_L3 200U
+
+#define OVERCURRENT_DURATION_L2 3000U
+
+
+#define OVERCURRENT_DURATION_L1 6000U
+
+#define OVERCURRENT_CHG_RECOV_DURATION 600U
+
+#define OVERCURRENT_DCHG_RECOV_DURATION 600U
+
+#define MAX_RATEOFTEMP 0.0f
+#define MIN_RATEOFTEMP 0.2f
+#define blue
+#define FIXED
+#define MAX_NUMBER_CELL 14
+#define BATSW 1
+
+#define CURRENT_SENSOR 1
+#define COMPRST_EN 0
+#define DIAG 0
+#define VERSION_NUMBER "1.6.13"
+
+#define COMPANION_SLAVE_ADDR 0x16
+#define BMS_TRUE 1
+#define BMS_FALSE 0
+
+#define NEW_HARDWARE 1
+#define PORTABLE_BATTERY 0
+#define THERMAL_RUNAWAY_EN 1
+#define shuntresistorvalue 1
+#define THERML_FAULT_CNT 0
+#define TMP_CHECK_EN 1
+#define THERMALALARM_TMP 35U//50U
+#define THERMALALARM_REC 30U
+#define THERMALALARM_DELTA 12U
+#define SPC_RESET_CNT 6
+#define SPC_RESET_CNT_DURATION 10 //ms
+
+#define CANLOST_DELAY 30
+/* Updates*/
+
+/*
+
+shutdown to standby should not be allowed
+battery trasition again triggering precharge fet
+
+ */
+
+
+#endif /* CONFIG_CONFIG_H_ */
+
+

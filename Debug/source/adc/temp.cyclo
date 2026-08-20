@@ -1,0 +1,6 @@
+../source/adc/temp.c:20:6:HAL_ADC_ConvCpltCallback	1
+../source/adc/temp.c:73:6:Temperature_Filter_Apply	5
+../source/adc/temp.c:99:6:MeasureAllAdcValues	5
+../source/adc/temp.c:182:6:CANTempOverflowCheck	30
+../source/adc/temp.c:300:6:ADCPchgConfig	4
+../source/adc/temp.c:358:6:ADCPchgConfig_batp	4

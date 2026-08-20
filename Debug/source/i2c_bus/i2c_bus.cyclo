@@ -1,0 +1,5 @@
+../source/i2c_bus/i2c_bus.c:29:6:HAL_I2C_MasterTxCpltCallback	3
+../source/i2c_bus/i2c_bus.c:44:6:HAL_I2C_MasterRxCpltCallback	3
+../source/i2c_bus/i2c_bus.c:59:6:ina_i2c_write8	1
+../source/i2c_bus/i2c_bus.c:74:6:ina_i2c_write	1
+../source/i2c_bus/i2c_bus.c:90:6:ina_i2c_read	1
